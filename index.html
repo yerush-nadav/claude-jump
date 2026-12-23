@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>פותח ב-Claude…</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box;text-align:center}
+.b{display:inline-block;min-height:44px;padding:10px 18px;border-radius:8px;background:#c96442;color:#fff;font-weight:600;text-decoration:none;margin:6px}
+a.l{color:inherit;opacity:.75}
+#more{display:none}
+</style></head><body>
+<main>
+<p id="msg">פותח באפליקציית Claude…</p>
+<div id="more">
+  <p id="hint"></p>
+  <a class="b" id="again" href="#">פתח באפליקציה</a>
+  <p><a class="l" id="web" href="https://claude.ai/">פתח בדפדפן במקום</a></p>
+</div>
+</main>
+<script>
+{
+/* Only these Claude links are passed on; anything else is refused (no open redirect). */
+const OK=/^https:\/\/claude\.ai\/(?:(?:chat|project)\/[A-Za-z0-9_-]+\/?|new\/?(?:\?[^#\s]*)?)$/;
+const target=location.hash.slice(1).trim();
+const $=id=>document.getElementById(id);
+const ua=navigator.userAgent||"";
+const android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+let seen=false;try{seen=localStorage.getItem("cj-ok")==="1"}catch(_){}
+if(!OK.test(target)){
+  $("msg").textContent="הקישור הזה לא נתמך. הדף הזה פותח רק קישורי צ'אט, פרויקט וצ'אט חדש של Claude.";
+}else{
+  const rest=target.slice("https://".length);
+  const app=android
+    ? "intent://"+rest+"#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url="+encodeURIComponent(target)+";end"
+    : ios ? target : "claude://"+rest;
+  $("web").href=target;$("again").href=app;
+  const go=()=>{location.href=app};
+  go();
+  const close=()=>{try{window.close()}catch(_){}};
+  if(!android&&!ios){
+    if(seen){addEventListener("blur",()=>setTimeout(close,200));setTimeout(close,2500)}
+    else{
+      $("hint").textContent="בפעם הראשונה כרום שואל אם לפתוח את Claude. סמן \"Always allow\" ולחץ Open. מהפעם הבאה הלשונית הזו תיסגר לבד.";
+      try{localStorage.setItem("cj-ok","1")}catch(_){}
+    }
+  }else if(android){
+    $("hint").textContent="אם האפליקציה לא נפתחה, לחץ על הכפתור.";
+  }
+  setTimeout(()=>{$("more").style.display="block";$("msg").textContent=android||ios?"פותח באפליקציית Claude…":"נפתח באפליקציה. אפשר לסגור את הלשונית הזו."},android?600:1500);
+}
+}
+</script>
+</body></html>
