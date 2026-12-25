@@ -20,14 +20,14 @@ a.l{color:inherit;opacity:.75}
 <script>
 {
 /* Only these Claude links are passed on; anything else is refused (no open redirect). */
-const OK=/^https:\/\/claude\.ai\/(?:(?:chat|project)\/[A-Za-z0-9_-]+\/?|new\/?(?:\?[^#\s]*)?)$/;
+const OK=/^https:\/\/claude\.ai\/(?:(?:chat|project|artifact)\/[A-Za-z0-9_-]+\/?|new\/?(?:\?[^#\s]*)?|code\/(?:project\/[A-Za-z0-9_-]+(?:\?thread=[A-Za-z0-9_-]+)?|session_[A-Za-z0-9]+))$/;
 const target=location.hash.slice(1).trim();
 const $=id=>document.getElementById(id);
 const ua=navigator.userAgent||"";
 const android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 let seen=false;try{seen=localStorage.getItem("cj-ok")==="1"}catch(_){}
 if(!OK.test(target)){
-  $("msg").textContent="הקישור הזה לא נתמך. הדף הזה פותח רק קישורי צ'אט, פרויקט וצ'אט חדש של Claude.";
+  $("msg").textContent="הקישור הזה לא נתמך. הדף הזה פותח רק קישורים של Claude.";
 }else{
   const rest=target.slice("https://".length);
   const app=android
