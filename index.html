@@ -20,7 +20,7 @@ a.l{color:inherit;opacity:.75}
 <script>
 {
 /* Only these Claude links are passed on; anything else is refused (no open redirect). */
-const OK=/^https:\/\/claude\.ai\/(?:(?:chat|project|artifact)\/[A-Za-z0-9_-]+\/?|new\/?(?:\?[^#\s]*)?|code\/(?:project\/[A-Za-z0-9_-]+(?:\?thread=[A-Za-z0-9_-]+)?|session_[A-Za-z0-9]+))$/;
+const OK=/^https:\/\/claude\.ai\/(?:(?:chat|project)\/[A-Za-z0-9_-]+\/?|new\/?(?:\?[^#\s]*)?|(?:code\/)?artifact\/[A-Za-z0-9_-]+\/?(?:#[A-Za-z0-9_-]+)?|code\/(?:project\/[A-Za-z0-9_-]+(?:\?thread=[A-Za-z0-9_-]+)?|session_[A-Za-z0-9]+))$/;
 const target=location.hash.slice(1).trim();
 const $=id=>document.getElementById(id);
 const ua=navigator.userAgent||"";
